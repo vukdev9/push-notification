@@ -1,3 +1,6 @@
-self.addEventListener('push', () => {
-    self.registration.sendNotification('test message', {})
+self.addEventListener('push', (e) => {
+    let options = {
+        body: "Push Notification"
+    }
+    e.waitUntil(self.registration.showNotification('Hello world!', options))
 });
